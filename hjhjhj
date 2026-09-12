@@ -1,0 +1,50 @@
+
+class Program
+{
+    static void Main()
+    {
+        string input = "(()(()))";
+
+        var result = CheckParentheses(input);
+
+        Console.WriteLine($"Строка корректна: {result.IsValid}");
+        Console.WriteLine($"Максимальная глубина: {result.MaxDepth}");
+    }
+
+    static (bool IsValid, int MaxDepth) CheckParentheses(string input)
+    {
+        int currentDepth = 0;
+        int maxDepth = 0;
+
+        bool isValid = true;
+
+        for (int i = 0; i < input.Length; i++)
+        {
+            char c = input[i];
+
+            if (c == '(')
+            {
+                currentDepth++;
+
+                if (currentDepth > maxDepth)
+                    maxDepth = currentDepth;
+            }
+            else if (c == ')')
+            {
+                currentDepth--;
+
+                if (currentDepth < 0)
+                    isValid = false;
+            }
+            else
+            {
+                isValid = false;
+            }
+        }
+
+        if (currentDepth != 0)
+            isValid = false;
+
+        return (isValid, maxDepth);
+    }
+}
