@@ -1,50 +1,46 @@
+using System;
 
-class Program
+namespace ConsoleApp7
 {
-    static void Main()
+    internal class Program
     {
-        string input = "(()(()))";
-
-        var result = CheckParentheses(input);
-
-        Console.WriteLine($"Строка корректна: {result.IsValid}");
-        Console.WriteLine($"Максимальная глубина: {result.MaxDepth}");
-    }
-
-    static (bool IsValid, int MaxDepth) CheckParentheses(string input)
-    {
-        int currentDepth = 0;
-        int maxDepth = 0;
-
-        bool isValid = true;
-
-        for (int i = 0; i < input.Length; i++)
+        static void Main(string[] args)
         {
-            char c = input[i];
+            string str = "(()(()))";
 
-            if (c == '(')
+            int counter = 0;
+            int maxDepth = 0;
+            bool isValid = true;
+
+            for (int i = 0; i < str.Length; i++)
             {
-                currentDepth++;
+                char c = str[i];
 
-                if (currentDepth > maxDepth)
-                    maxDepth = currentDepth;
-            }
-            else if (c == ')')
-            {
-                currentDepth--;
+                if (c == '(')
+                {
+                    counter++;
 
-                if (currentDepth < 0)
+                    if (counter > maxDepth)
+                        maxDepth = counter;
+                }
+                else if (c == ')')
+                {
+                    counter--;
+
+                    if (counter < 0)
+                        isValid = false;
+                }
+                else
+                {
                     isValid = false;
+                }
             }
-            else
-            {
+
+            if (counter != 0)
                 isValid = false;
-            }
+
+            Console.WriteLine($"Корректность: {isValid}");
+            Console.WriteLine($"Максимальная глубина: {maxDepth}");
         }
-
-        if (currentDepth != 0)
-            isValid = false;
-
-        return (isValid, maxDepth);
     }
 }
