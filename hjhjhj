@@ -1,46 +1,68 @@
 using System;
 
-namespace ConsoleApp7
+namespace ConsoleAppDz
 {
     internal class Program
     {
         static void Main(string[] args)
         {
-            string str = "(()(()))";
+            int health = 40;
+            int mana = 70;
 
-            int counter = 0;
-            int maxDepth = 0;
-            bool isValid = true;
+            Console.Write("Health: ");
+            DrawHealthBar(8, 0, health, 10);
 
-            for (int i = 0; i < str.Length; i++)
-            {
-                char c = str[i];
+            Console.Write("Mana:   ");
+            DrawManaBar(8, 1, mana, 10);
 
-                if (c == '(')
-                {
-                    counter++;
+            Console.SetCursorPosition(0, 3);
 
-                    if (counter > maxDepth)
-                        maxDepth = counter;
-                }
-                else if (c == ')')
-                {
-                    counter--;
+            Console.WriteLine($"Health: {health}%");
+            Console.WriteLine($"Mana: {mana}%");
 
-                    if (counter < 0)
-                        isValid = false;
-                }
-                else
-                {
-                    isValid = false;
-                }
-            }
+            Console.ReadKey();
+        }
+        static void DrawHealthBar(int x, int y, int percent, int length)
+        {
+            Console.SetCursorPosition(x, y);
 
-            if (counter != 0)
-                isValid = false;
+            int filled = length * percent / 100;
 
-            Console.WriteLine($"Корректность: {isValid}");
-            Console.WriteLine($"Максимальная глубина: {maxDepth}");
+            Console.Write("[");
+
+            Console.ForegroundColor = ConsoleColor.Green;
+
+            for (int i = 0; i < filled; i++)
+                Console.Write("#");
+
+            Console.ForegroundColor = ConsoleColor.Gray;
+
+            for (int i = filled; i < length; i++)
+                Console.Write("_");
+
+            Console.ResetColor();
+            Console.Write("]");
+        }
+        static void DrawManaBar(int x, int y, int percent, int length)
+        {
+            Console.SetCursorPosition(x, y);
+
+            int filled = length * percent / 100;
+
+            Console.Write("[");
+
+            Console.ForegroundColor = ConsoleColor.Blue;
+
+            for (int i = 0; i < filled; i++)
+                Console.Write("#");
+
+            Console.ForegroundColor = ConsoleColor.Gray;
+
+            for (int i = filled; i < length; i++)
+                Console.Write("_");
+
+            Console.ResetColor();
+            Console.Write("]");
         }
     }
 }
